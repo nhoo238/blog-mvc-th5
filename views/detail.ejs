@@ -1,0 +1,11 @@
+<link rel="stylesheet" href="/style.css">
+
+<h1><%= post.title %></h1>
+
+<div class="card">
+    <img src="<%= post.image %>" onerror="this.style.display='none'">
+    <p><%= post.content %></p>
+    <p>❤️ <%= post.likes %></p>
+</div>
+
+<a href="/" class="btn">← Quay lại</a>

@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="/style.css">
+
+<h1>Sửa bài</h1>
+
+<form action="/update/<%= post._id %>" method="POST">
+    <input name="title" value="<%= post.title %>">
+    <textarea name="content"><%= post.content %></textarea>
+    <input name="image" value="<%= post.image %>">
+    <button>Cập nhật</button>
+</form>

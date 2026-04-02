@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+<div class="navbar">
+    <h2>🚀 My Blog</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/create">Thêm bài viết</a>
+    </div>
+</div>
+
+<h1>📘 Blog của tôi</h1>
+
+<form action="/search" method="GET" class="search">
+    <input type="text" name="keyword" placeholder="🔍 Tìm bài...">
+    <button>Tìm</button>
+</form>
+
+<div class="list">
+<% posts.forEach(post => { %>
+    <div class="card">
+        <img src="<%= post.image %>" onerror="this.style.display='none'">
+        
+        <h3><%= post.title %></h3>
+
+        <p>
+        <%= post.content.length > 100 ? post.content.substring(0,100) + "..." : post.content %>
+        </p>
+
+        <small><%= new Date(post.createdAt).toLocaleString() %></small>
+
+        <p>❤️ <%= post.likes %></p>
+
+        <div class="actions">
+            <a href="/post/<%= post._id %>">Xem</a>
+            <a href="/edit/<%= post._id %>">Sửa</a>
+            <a href="/delete/<%= post._id %>" onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Xóa</a>
+            <a href="/like/<%= post._id %>">Like</a>
+        </div>
+    </div>
+<% }) %>
+</div>
+
+<button class="dark-btn" onclick="document.body.classList.toggle('dark')">
+🌙 Dark Mode
+</button>
+
+</body>
+</html>
